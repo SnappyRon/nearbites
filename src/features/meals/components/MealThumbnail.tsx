@@ -63,7 +63,7 @@ export const MealThumbnail: React.FC<MealThumbnailProps> = ({
           <ActivityIndicator
             size="small"
             color={colors.primary}
-            style={StyleSheet.absoluteFillObject}
+            style={StyleSheet.absoluteFill}
           />
         )}
       </View>
@@ -98,7 +98,7 @@ const styles = StyleSheet.create({
     borderColor: colors.border,
   },
   placeholder: {
-    ...StyleSheet.absoluteFillObject,
+    ...StyleSheet.absoluteFill,
     backgroundColor: '#EBE2D0',
     alignItems: 'center',
     justifyContent: 'center',

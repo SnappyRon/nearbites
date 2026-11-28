@@ -7,9 +7,6 @@
     "icon": "./docs/assets/mascot.jpg",
     "scheme": "nearbites",
     "userInterfaceStyle": "light",
-    "splash": {
-      "backgroundColor": "#F5EBD7"
-    },
     "ios": {
       "supportsTablet": true,
       "bundleIdentifier": "ph.nearbites.app"
@@ -21,7 +18,27 @@
       "package": "ph.nearbites.app"
     },
     "plugins": [
-      "expo-router"
+      "expo-router",
+      [
+        "expo-splash-screen",
+        {
+          "backgroundColor": "#F5EBD7",
+          "resizeMode": "contain"
+        }
+      ],
+      [
+        "expo-location",
+        {
+          "locationWhenInUsePermission": "Allow NearBites to access your location while using the app to find affordable nearby meals and get directions. Your location is never tracked in the background.",
+          "locationAlwaysAndWhenInUsePermission": false,
+          "locationAlwaysPermission": false,
+          "motionUsagePermission": false,
+          "isIosBackgroundLocationEnabled": false,
+          "isAndroidBackgroundLocationEnabled": false,
+          "isAndroidForegroundServiceEnabled": false,
+          "isAndroidMotionActivityEnabled": false
+        }
+      ]
     ],
     "experiments": {
       "typedRoutes": true

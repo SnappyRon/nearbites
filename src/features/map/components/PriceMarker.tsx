@@ -160,7 +160,7 @@ const styles = StyleSheet.create({
     borderRadius: 19,
   },
   placeholderContainer: {
-    ...StyleSheet.absoluteFillObject,
+    ...StyleSheet.absoluteFill,
     backgroundColor: colors.background,
     alignItems: 'center',
     justifyContent: 'center',
