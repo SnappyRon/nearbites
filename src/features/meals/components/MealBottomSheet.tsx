@@ -114,6 +114,7 @@ export const MealBottomSheet: React.FC<MealBottomSheetProps> = ({
       ref={bottomSheetRef}
       index={initialIndex}
       snapPoints={snapPoints}
+      enableDynamicSizing={false}
       onChange={handleSheetChanges}
       onAnimate={handleAnimate}
       enablePanDownToClose={true}

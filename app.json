@@ -25,13 +25,14 @@
       [
         "expo-location",
         {
-          "locationWhenInUsePermission": "NearBites uses your location while you're using the app to show affordable meals near you and give directions. Your location is never tracked in the background.",
+          "locationWhenInUsePermission": "Allow NearBites to access your location while using the app to find affordable nearby meals and get directions. Your location is never tracked in the background.",
           "locationAlwaysAndWhenInUsePermission": false,
           "locationAlwaysPermission": false,
           "motionUsagePermission": false,
           "isIosBackgroundLocationEnabled": false,
           "isAndroidBackgroundLocationEnabled": false,
-          "isAndroidForegroundServiceEnabled": false
+          "isAndroidForegroundServiceEnabled": false,
+          "isAndroidMotionActivityEnabled": false
         }
       ]
     ],
