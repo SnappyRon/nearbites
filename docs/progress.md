@@ -223,6 +223,11 @@
   - [x] **Search & Neighborhoods**: Added Davao food districts (*Poblacion Downtown*, *Barrio Obrero*, *Bankerohan Public Market*, *Roxas Avenue*, *Marfori Heights*, *Matina Tulip Drive*) to `MockMapService.ts` and `search.tsx`.
   - [x] **PostGIS Database Migration Script**: Created `supabase/seed_davao.sql` inserting all 15 venues with `ST_SetSRID(ST_MakePoint(lng, lat), 4326)` and their 43 meals with `approved` moderation status.
   - [x] **Zero TypeScript Errors**: Verified clean build via `npm run typecheck` (`tsc --noEmit`).
+  - [x] **Map Pan Flicker & Blink Elimination**:
+    - Fixed TanStack Query flashing `[]` on pan by enabling `placeholderData: keepPreviousData` in `useViewportMeals.ts`.
+    - Wrapped `PriceMarker` in `React.memo` with custom prop comparator to prevent re-rendering unchanged markers.
+    - Stabilized `tracksViewChanges` in `PriceMarker.tsx` to automatically freeze 150ms after image load and avoid re-snapshotting during pan/zoom.
+    - Removed dynamic `latitudeDelta` prop and stabilized `handleSelectMarker` callback reference using `currentRegionRef`.
 
 - **Next Phase**:
   - **Phase 8 — Authentication & Community Contribution**:

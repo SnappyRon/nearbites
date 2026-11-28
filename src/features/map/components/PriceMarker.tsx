@@ -8,7 +8,7 @@ import { colors } from '@/theme/colors';
 export interface PriceMarkerProps {
   marker: MealMarkerPayload;
   isSelected: boolean;
-  latitudeDelta: number;
+  latitudeDelta?: number;
   onSelect: (marker: MealMarkerPayload) => void;
 }
 
@@ -28,22 +28,30 @@ const getCategoryGlyph = (category: string): string => {
   }
 };
 
-export const PriceMarker: React.FC<PriceMarkerProps> = ({
+const PriceMarkerComponent: React.FC<PriceMarkerProps> = ({
   marker,
   isSelected,
   onSelect,
 }) => {
-  const [tracksViewChanges, setTracksViewChanges] = useState(true);
-  const [imageLoaded, setImageLoaded] = useState(false);
+  const [tracksViewChanges, setTracksViewChanges] = useState<boolean>(true);
+  const [imageLoaded, setImageLoaded] = useState<boolean>(false);
 
-  // Keep tracksViewChanges active during initial render & state switches to prevent blank image snapshots on iOS
+  // Freeze tracking 150ms after image load so the native snapshot stabilizes and stops re-rendering
+  const handleImageLoad = () => {
+    setImageLoaded(true);
+    setTimeout(() => {
+      setTracksViewChanges(false);
+    }, 150);
+  };
+
+  // Re-enable tracking briefly when selection state changes to animate scale/halo, then freeze again
   useEffect(() => {
     setTracksViewChanges(true);
     const timer = setTimeout(() => {
       setTracksViewChanges(false);
-    }, 700);
+    }, 250);
     return () => clearTimeout(timer);
-  }, [isSelected, marker.thumbnailUrl, imageLoaded]);
+  }, [isSelected]);
 
   const glyph = getCategoryGlyph(marker.category);
 
@@ -58,7 +66,7 @@ export const PriceMarker: React.FC<PriceMarkerProps> = ({
         onSelect(marker);
       }}
       anchor={{ x: 0.5, y: 1.0 }}
-      tracksViewChanges={tracksViewChanges || isSelected}
+      tracksViewChanges={tracksViewChanges}
       zIndex={isSelected ? 999 : 1}
     >
       <View style={[styles.markerWrapper, isSelected && styles.markerWrapperSelected]}>
@@ -69,7 +77,7 @@ export const PriceMarker: React.FC<PriceMarkerProps> = ({
             <Image
               source={{ uri: marker.thumbnailUrl }}
               style={styles.image}
-              onLoad={() => setImageLoaded(true)}
+              onLoad={handleImageLoad}
               resizeMode="cover"
             />
             {!imageLoaded && (
@@ -96,6 +104,15 @@ export const PriceMarker: React.FC<PriceMarkerProps> = ({
     </Marker>
   );
 };
+
+export const PriceMarker = React.memo<PriceMarkerProps>(
+  PriceMarkerComponent,
+  (prev, next) =>
+    prev.marker.id === next.marker.id &&
+    prev.isSelected === next.isSelected &&
+    prev.marker.price === next.marker.price &&
+    prev.marker.thumbnailUrl === next.marker.thumbnailUrl
+);
 
 const styles = StyleSheet.create({
   markerWrapper: {
