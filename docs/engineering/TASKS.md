@@ -4,7 +4,8 @@ Status values: Pending · Active · Blocked · In Review · Changes Required · 
 
 | ID | Dept | Title | Risk | Implementer | Reviewer | Status | Branch | Brief |
 |---|---|---|---|---|---|---|---|---|
-| T-00 | FE | Review the marker-flicker commit `7a6a479` | Low | (operator's own work) | NB-FE-REVIEWER-OPENCODE | In Review | ron-developer | — |
+| T-00 | FE | Review the marker-flicker commit `7a6a479` | Low | (operator's own work) | NB-FE-REVIEWER-OPENCODE | Changes Required: fixes go to T-07 | ron-developer | [log](../../../NearBites-worktrees/logs/T-00-NB-FE-REVIEWER-OPENCODE.md) |
+| T-07 | FE | Fix marker photo-tracking regression, memo comparator, timers, and stale empty state (T-00 findings 1-9) | Medium | NB-FE-IMPLEMENTER-CLINE | NB-FE-REVIEWER-OPENCODE | Blocked: waits for T-06 (same files) | — | T-00 review |
 | T-01 | DB | Versioned migrations + RLS/security fixes | High | NB-DB-IMPLEMENTER-AGY | NB-DB-REVIEWER-KILO | Active | nb/T-01-db-migrations-rls | [tasks/T-01.md](tasks/T-01.md) |
 | T-02 | DEVOPS/QA | ESLint, Jest + RNTL, GitHub Actions (typecheck + test) | Low | NB-DEVOPS-IMPLEMENTER-CLINE | NB-DEVOPS-REVIEWER-OPENCODE | Blocked: waits for T-06 | — | — |
 | T-03 | BE | Remove the silent mock fallback; add explicit error states | Medium | NB-BE-IMPLEMENTER-KILO | NB-BE-REVIEWER-AGY | Pending | — | — |
@@ -20,3 +21,4 @@ Status values: Pending · Active · Blocked · In Review · Changes Required · 
 - 2026-11-29: The integration branch is **ron-developer**, per the operator. Task branches are cut from it and merged back by the Captain.
 - 2026-11-29: The Expo SDK upgrade (option A) happens before any further frontend work. Sean's branch is a reference only.
 - 2026-11-29: Auth recommendation: Google + Apple, with phone OTP later (needs a paid SMS provider). Awaiting the operator's confirmation.
+- 2026-11-29: T-00 review verdict: CHANGES REQUIRED. Captain verified finding 1 (PriceMarker.tsx:48-54: tracking is never re-enabled after image load) and finding 3 (index.tsx:365: false 'No meals here' message during placeholder data).
