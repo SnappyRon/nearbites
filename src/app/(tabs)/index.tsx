@@ -76,7 +76,7 @@ export default function MapScreen() {
   const currentRegionRef = useRef<Region>(currentRegion);
   currentRegionRef.current = currentRegion;
   const [debouncedBounds, setDebouncedBounds] = useState<ViewportBounds | null>(null);
-  const debounceTimerRef = useRef<NodeJS.Timeout | null>(null);
+  const debounceTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   // Animate map camera when a pending camera target is requested (e.g. from Search modal)
   useEffect(() => {
@@ -221,7 +221,7 @@ export default function MapScreen() {
       {/* Interactive PostGIS Map Canvas */}
       <MapView
         ref={mapRef}
-        style={StyleSheet.absoluteFillObject}
+        style={StyleSheet.absoluteFill}
         provider={PROVIDER_DEFAULT}
         initialRegion={getInitialRegion()}
         mapType={mapType}
