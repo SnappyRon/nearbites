@@ -5,7 +5,7 @@ Status values: Pending · Active · Blocked · In Review · Changes Required · 
 | ID | Dept | Title | Risk | Implementer | Reviewer | Status | Branch | Brief |
 |---|---|---|---|---|---|---|---|---|
 | T-00 | FE | Review the marker-flicker commit `7a6a479` | Low | (operator's own work) | NB-FE-REVIEWER-OPENCODE | Changes Required: fixes go to T-07 | ron-developer | [log](../../../NearBites-worktrees/logs/T-00-NB-FE-REVIEWER-OPENCODE.md) |
-| T-07 | FE | Marker photo-tracking fix, comparator, timers, accurate empty state, status-bar scrim | Medium | NB-FE-IMPLEMENTER-CLINE | NB-FE-REVIEWER-OPENCODE | Active | nb/T-07-marker-fixes | [tasks/T-07.md](tasks/T-07.md) |
+| T-07 | FE | Marker photo-tracking fix, comparator, timers, accurate empty state, status-bar scrim | Medium | ~~NB-FE-IMPLEMENTER-CLINE~~ → **NB-FE-BACKUP-IMPLEMENTER-AGY** (backup activated) | NB-FE-REVIEWER-OPENCODE | Active | nb/T-07-marker-fixes | [tasks/T-07.md](tasks/T-07.md) |
 | T-01 | DB | Versioned migrations + RLS/security fixes | High | NB-DB-IMPLEMENTER-AGY | NB-DB-REVIEWER-KILO | **Completed**: merged `bbe6996` (not applied to any DB) | nb/T-01-db-migrations-rls | [tasks/T-01.md](tasks/T-01.md) |
 | T-02 | DEVOPS/QA | ESLint, Jest + RNTL, GitHub Actions (typecheck + lint + test) | Low | NB-DEVOPS-IMPLEMENTER-CLINE | NB-DEVOPS-REVIEWER-OPENCODE | Active | nb/T-02-lint-test-ci | [tasks/T-02.md](tasks/T-02.md) |
 | T-03 | BE | Remove the silent mock fallback; add explicit error states | Medium | NB-BE-IMPLEMENTER-KILO | NB-BE-REVIEWER-AGY | Pending: after T-07 (index.tsx overlap) | — | — |
@@ -30,3 +30,4 @@ Status values: Pending · Active · Blocked · In Review · Changes Required · 
 - 2026-11-29: The operator approved the T-06 merge; merged as `57668b6`. ron-developer is now on Expo SDK 57.
 - 2026-11-29: Auth decision confirmed: **Google + Apple now, phone OTP later.**
 - 2026-11-29: The operator delegated edit and dev-command approvals inside each agent's own worktree to the Captain.
+- 2026-11-29 05:40: **Backup activated on T-07.** NB-FE-IMPLEMENTER-CLINE (free Nemotron 3.5 Lightning) repeatedly failed to apply edits (one line changed in about 5 minutes, then tried `sed -i`, which was denied). Designated backup Kilo was skipped because its free tier routes to the same Nemotron family (shared-capacity risk). Handed to Agy on Gemini 4 Neon with the uncommitted one-line change kept. Review stays with OpenCode, so no Agy session reviews Agy's work.
