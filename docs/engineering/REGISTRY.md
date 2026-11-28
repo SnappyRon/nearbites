@@ -9,7 +9,7 @@ Status values: **Verified** (a smoke test passed), **Active** (working on a task
 |---|---|---|---|---|---|
 | Agy | 1.5.17 | Google account (approved quota, **shared with davao-bank**) | `gemini-4-neon-high`. Claude models are **out of AI credits** (429 RESOURCE_EXHAUSTED, 2026-11-29) | herdr tab: `agy --mode accept-edits --model gemini-4-neon-high` (reviewers `--mode plan`) | Token counts in JSON results only |
 | Kilo | 7.8.32 | Kilo Gateway, balance $0 | `kilo/kilo-auto/free` | herdr tab: `kilo -m kilo/kilo-auto/free` (reviewers `--agent plan`) | `kilo stats` |
-| OpenCode | 2.4.1 | none (free Zen models) | `opencode/deepseek-v4.1-flash-free` | herdr tab with `XDG_STATE_HOME=~/.opencode-state` and `OPENCODE_CONFIG=NearBites-worktrees/config/opencode-{implementer,reviewer}.json`. The interactive mode has no `-m`/`--agent` flags; the reviewer config denies edits | `opencode stats` |
+| OpenCode | 2.4.1 | none (free Zen models) | `opencode/deepseek-v4.1-flash-free` | herdr tab with `XDG_STATE_HOME=~/.opencode-state` and `OPENCODE_CONFIG=NearBites-worktrees/config/opencode-{implementer,reviewer}.json`. Launch with `opencode --standalone`, otherwise the background service ignores OPENCODE_CONFIG. The interactive mode has no `-m`/`--agent` flags; the reviewer config denies edits | `opencode stats` |
 | Cline | 3.0.75 | Cline account (`cline-pass`) | `nvidia/nemotron-3.5-lightning-free`. Mimo was requested but `cline-free/mimo-v2.6-flash` returns 'Free model promotion ended' | herdr tab: `cline` (reviewers `--plan`) | session history only |
 
 Shared-quota risk: Kilo, OpenCode and Cline all run on free tiers. Each should use a different free model, so they don't all compete for the same one (e.g. `nemotron-3.5-lightning`).
