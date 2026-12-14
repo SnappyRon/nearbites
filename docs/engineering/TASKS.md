@@ -13,6 +13,8 @@ Status values: Pending · Active · Blocked · In Review · Changes Required · 
 | T-06 | DEVOPS | Upgrade Expo SDK 51 → 57 (reference: `origin/sean`) | High | NB-DEVOPS-BACKUP-IMPLEMENTER-AGY | NB-DEVOPS-REVIEWER-OPENCODE | **Completed**: merged `57668b6` | nb/T-06-expo-sdk-57 | [tasks/T-06.md](tasks/T-06.md) |
 | T-05 | FE | Marker clustering + progressive price reveal (FR-03) | Medium | NB-FE-IMPLEMENTER-CLINE | NB-FE-REVIEWER-OPENCODE | Blocked: waits for T-07 (same files) | — | — |
 
+| T-09 | SEC | Dependency advisories: `cross-spawn` (critical, lockfile-only fix), `zod` v3 → v4 (high, breaking) | Medium | NB-SEC-IMPLEMENTER-AGY | NB-SEC-REVIEWER-CLINE | Pending: after T-08 (lockfile) | — | — |
+
 ## Decisions log
 - 2026-11-29: Pilot area is **Davao**.
 - 2026-11-29: Agy's Google quota is approved for implementation work.
@@ -31,3 +33,4 @@ Status values: Pending · Active · Blocked · In Review · Changes Required · 
 - 2026-11-29: Auth decision confirmed: **Google + Apple now, phone OTP later.**
 - 2026-11-29: The operator delegated edit and dev-command approvals inside each agent's own worktree to the Captain.
 - 2026-11-29 05:40: **Backup activated on T-07.** NB-FE-IMPLEMENTER-CLINE (free Nemotron 3.5 Lightning) repeatedly failed to apply edits (one line changed in about 5 minutes, then tried `sed -i`, which was denied). Designated backup Kilo was skipped because its free tier routes to the same Nemotron family (shared-capacity risk). Handed to Agy on Gemini 4 Neon with the uncommitted one-line change kept. Review stays with OpenCode, so no Agy session reviews Agy's work.
+- 2026-12-15: Repository hygiene pass (Captain): README added, `.env.example` documented, absolute `file://` doc links made relative, agent-state folders gitignored. gitleaks found no leaks in the full history. `npm audit`: 8 advisories (1 critical, 4 high, 3 moderate). The expo/expo-router/query-string ones are fixed by T-08 (SDK 58); `cross-spawn` and `zod` are tracked as T-09. `expo-doctor` flags the app icon (JPG, must be PNG); the fix is added to T-08's scope.
