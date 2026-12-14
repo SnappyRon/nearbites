@@ -73,8 +73,10 @@ export default function MapScreen() {
     useLocation();
 
   const [currentRegion, setCurrentRegion] = useState<Region>(getInitialRegion());
+  const currentRegionRef = useRef<Region>(currentRegion);
+  currentRegionRef.current = currentRegion;
   const [debouncedBounds, setDebouncedBounds] = useState<ViewportBounds | null>(null);
-  const debounceTimerRef = useRef<NodeJS.Timeout | null>(null);
+  const debounceTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   // Animate map camera when a pending camera target is requested (e.g. from Search modal)
   useEffect(() => {
@@ -118,6 +120,7 @@ export default function MapScreen() {
   const handleRegionChangeComplete = useCallback(
     (region: Region) => {
       setCurrentRegion(region);
+      currentRegionRef.current = region;
 
       if (debounceTimerRef.current) {
         clearTimeout(debounceTimerRef.current);
@@ -189,19 +192,20 @@ export default function MapScreen() {
       // Pan camera slightly south so the marker shifts Northward on screen,
       // avoiding occlusion by the Peek Bottom Sheet (~200dp)
       if (mapRef.current) {
-        const latOffset = currentRegion.latitudeDelta * 0.22;
+        const currentDelta = currentRegionRef.current.latitudeDelta;
+        const latOffset = currentDelta * 0.22;
         mapRef.current.animateToRegion(
           {
             latitude: marker.latitude - latOffset,
             longitude: marker.longitude,
-            latitudeDelta: currentRegion.latitudeDelta,
-            longitudeDelta: currentRegion.longitudeDelta,
+            latitudeDelta: currentDelta,
+            longitudeDelta: currentRegionRef.current.longitudeDelta,
           },
           300
         );
       }
     },
-    [currentRegion, setSelectedMarkerId]
+    [setSelectedMarkerId]
   );
 
   // Switch dish from Other Meals carousel
@@ -217,7 +221,7 @@ export default function MapScreen() {
       {/* Interactive PostGIS Map Canvas */}
       <MapView
         ref={mapRef}
-        style={StyleSheet.absoluteFillObject}
+        style={StyleSheet.absoluteFill}
         provider={PROVIDER_DEFAULT}
         initialRegion={getInitialRegion()}
         mapType={mapType}
@@ -238,7 +242,6 @@ export default function MapScreen() {
             key={marker.id}
             marker={marker}
             isSelected={selectedMarkerId === marker.id}
-            latitudeDelta={currentRegion.latitudeDelta}
             onSelect={handleSelectMarker}
           />
         ))}

@@ -1,5 +1,7 @@
 # NearBites — Master Delivery Plan & Progress Tracker
 
+> **Superseded (2026-11-29):** this was the original phase tracker. A code audit found that several phases marked PASS were only partly implemented (e.g. clustering, real auth and backend writes). Current, verified status lives in [`engineering/TASKS.md`](engineering/TASKS.md), and the README's [Project status](../README.md#project-status) section summarises it.
+
 > **Document Status**: LIVE PROGRESS TRACKER  
 > **Current Active Phase**: Phase 8 — Authentication & Community Contribution  
 > **Last Updated**: October 20, 2026  
@@ -29,47 +31,47 @@
 ### 2.1 Phase 1 — Product & Requirements Validation (Status: PASS ✅)
 - **Objective**: Establish the definitive, unambiguous product specification, architectural boundaries, brand identity guidelines, user stories with Gherkin criteria, risk mitigations, and delivery governance for the NearBites MVP before any code implementation begins.
 - **Completed & Approved**:
-  - [x] Canonical PRD authored at [`/docs/product.md`](file:///Users/ronalbert/Personal%20Projects/NearBites/docs/product.md).
+  - [x] Canonical PRD authored at [`/docs/product.md`](product.md).
   - [x] 4 core principles defined: Meal-First, Photo-First, Price-First, Location-First.
   - [x] 16 Functional Requirements (FR-01 to FR-16) and 10 Non-Functional Requirements (NFR-01 to NFR-10).
   - [x] 9 User Stories with Gherkin Acceptance Criteria (US-01 to US-09).
   - [x] 20-event Analytics Taxonomy and Risk Register.
-  - [x] Mascot asset ingested at [`/docs/assets/mascot.jpg`](file:///Users/ronalbert/Personal%20Projects/NearBites/docs/assets/mascot.jpg).
+  - [x] Mascot asset ingested at [`/docs/assets/mascot.jpg`](assets/mascot.jpg).
 
 ### 2.2 Phase 2 — UX, Information Architecture & Design System (Status: PASS ✅)
 - **Objective**: Define exactly how every screen, interaction, gesture, modal, and visual component behaves before writing application code.
 - **Completed & Approved**:
-  - [x] Authored complete **UX Architecture & User Flows Specification** at [`/docs/user-flows.md`](file:///Users/ronalbert/Personal%20Projects/NearBites/docs/user-flows.md).
+  - [x] Authored complete **UX Architecture & User Flows Specification** at [`/docs/user-flows.md`](user-flows.md).
   - [x] Mapped 4-tab navigation shell (`Map`, `Saved`, `Add`, `Profile`) and contextual overlays.
   - [x] Authored 9 end-to-end journey flowcharts with Mermaid.
   - [x] Defined complete Map & Bottom Sheet State Machine with camera north-offset rules (+80dp).
   - [x] Authored Exhaustive Error & Recovery Matrix.
-  - [x] Authored complete **Design System & Visual Specification** at [`/docs/design-system.md`](file:///Users/ronalbert/Personal%20Projects/NearBites/docs/design-system.md).
+  - [x] Authored complete **Design System & Visual Specification** at [`/docs/design-system.md`](design-system.md).
   - [x] Defined design tokens, marker zoom states, ASCII wireframes for Peek and Expanded sheets.
   - [x] Validated WCAG 2.1 AA contrast compliance and enforced minimum 44×44 pt touch targets.
 
 ### 2.3 Phase 3 — Technical Architecture & Data Model (Status: PASS ✅)
 - **Objective**: Define the comprehensive engineering architecture, PostGIS database schema, API contracts, and architectural decisions before writing application code.
 - **Completed Items**:
-  - [x] Authored complete **Technical Architecture Specification** at [`/docs/architecture.md`](file:///Users/ronalbert/Personal%20Projects/NearBites/docs/architecture.md) (462 lines).
+  - [x] Authored complete **Technical Architecture Specification** at [`/docs/architecture.md`](architecture.md) (462 lines).
   - [x] Defined high-level system architecture diagram connecting Mobile App, Supabase, PostGIS, Storage, Edge Functions, Sentry, and PostHog.
   - [x] Specified frontend architecture: React Native + Expo (TypeScript strict), Expo Router (4 tabs + modals), TanStack Query v5, Zustand client stores, and React Hook Form + Zod.
   - [x] Defined vendor boundary abstractions: `IMapService`, `IMediaService`, and `ITelemetryService`.
   - [x] Specified security & privacy architecture: Zero privileged client keys, strict RLS, foreground-only location, EXIF stripping.
-  - [x] Authored complete **PostGIS Database Specification** at [`/docs/database.md`](file:///Users/ronalbert/Personal%20Projects/NearBites/docs/database.md) (590 lines).
+  - [x] Authored complete **PostGIS Database Specification** at [`/docs/database.md`](database.md) (590 lines).
   - [x] Created full Mermaid ERD showing all 10 entities and relationships.
   - [x] Authored exact PostgreSQL DDL for `profiles`, `restaurants`, `restaurant_photos`, `meals`, `meal_photos`, `price_history`, `price_confirmations`, `favorites`, `submissions`, and `reports`.
   - [x] Defined PostGIS spatial indexing (`GIST(location)`) and `get_viewport_meals` RPC function.
   - [x] Specified comprehensive Row Level Security (RLS) policies for all 10 tables.
   - [x] Formulated realistic seed dataset: 10 authentic eateries and 25 dishes under ₱150 in Manila U-Belt and Kapitolyo.
-  - [x] Authored complete **API Contracts Specification** at [`/docs/api.md`](file:///Users/ronalbert/Personal%20Projects/NearBites/docs/api.md) (423 lines).
+  - [x] Authored complete **API Contracts Specification** at [`/docs/api.md`](api.md) (423 lines).
   - [x] Defined 5 core RPC contracts (`get_viewport_meals`, `get_meal_details`, `confirm_meal_price`, `submit_price_correction`, `search_food_and_places`) with TypeScript interfaces and JSON schemas.
   - [x] Specified standardized error taxonomy (`NB400` to `NB500`) and TanStack Query key hierarchy.
   - [x] Authored four Architecture Decision Records in `/docs/decisions/`:
-    - [`ADR-001-map-provider-abstraction.md`](file:///Users/ronalbert/Personal%20Projects/NearBites/docs/decisions/ADR-001-map-provider-abstraction.md)
-    - [`ADR-002-postgis-viewport-query-strategy.md`](file:///Users/ronalbert/Personal%20Projects/NearBites/docs/decisions/ADR-002-postgis-viewport-query-strategy.md)
-    - [`ADR-003-append-only-price-history.md`](file:///Users/ronalbert/Personal%20Projects/NearBites/docs/decisions/ADR-003-append-only-price-history.md)
-    - [`ADR-004-progressive-authentication-state-machine.md`](file:///Users/ronalbert/Personal%20Projects/NearBites/docs/decisions/ADR-004-progressive-authentication-state-machine.md)
+    - [`ADR-001-map-provider-abstraction.md`](decisions/ADR-001-map-provider-abstraction.md)
+    - [`ADR-002-postgis-viewport-query-strategy.md`](decisions/ADR-002-postgis-viewport-query-strategy.md)
+    - [`ADR-003-append-only-price-history.md`](decisions/ADR-003-append-only-price-history.md)
+    - [`ADR-004-progressive-authentication-state-machine.md`](decisions/ADR-004-progressive-authentication-state-machine.md)
 - **Verified Items**:
   - [x] Viewport queries constrained strictly by bounding boxes with lightweight marker payloads (<100 bytes).
   - [x] Database execution SLA designed to be < 80ms.
@@ -223,6 +225,11 @@
   - [x] **Search & Neighborhoods**: Added Davao food districts (*Poblacion Downtown*, *Barrio Obrero*, *Bankerohan Public Market*, *Roxas Avenue*, *Marfori Heights*, *Matina Tulip Drive*) to `MockMapService.ts` and `search.tsx`.
   - [x] **PostGIS Database Migration Script**: Created `supabase/seed_davao.sql` inserting all 15 venues with `ST_SetSRID(ST_MakePoint(lng, lat), 4326)` and their 43 meals with `approved` moderation status.
   - [x] **Zero TypeScript Errors**: Verified clean build via `npm run typecheck` (`tsc --noEmit`).
+  - [x] **Map Pan Flicker & Blink Elimination**:
+    - Fixed TanStack Query flashing `[]` on pan by enabling `placeholderData: keepPreviousData` in `useViewportMeals.ts`.
+    - Wrapped `PriceMarker` in `React.memo` with custom prop comparator to prevent re-rendering unchanged markers.
+    - Stabilized `tracksViewChanges` in `PriceMarker.tsx` to automatically freeze 150ms after image load and avoid re-snapshotting during pan/zoom.
+    - Removed dynamic `latitudeDelta` prop and stabilized `handleSelectMarker` callback reference using `currentRegionRef`.
 
 - **Next Phase**:
   - **Phase 8 — Authentication & Community Contribution**:

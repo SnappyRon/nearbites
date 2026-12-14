@@ -2,6 +2,8 @@ node_modules/
 .expo/
 dist/
 npm-debug.*
+*.log
+coverage/
 *.jks
 *.p8
 *.p12
@@ -23,3 +25,9 @@ web-build/
 
 expo-env.d.ts
 # @end expo-cli
+
+# Local AI coding-agent state (per-developer, never committed)
+.kilo/
+.cline/
+.opencode/
+.agy/

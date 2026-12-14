@@ -106,14 +106,19 @@ export const MealBottomSheet: React.FC<MealBottomSheetProps> = ({
   );
 
   const isExpanded = bottomSheetState === 'EXPANDED';
-  const initialIndex =
-    bottomSheetState === 'EXPANDED' ? 1 : bottomSheetState === 'PEEK' ? 0 : -1;
+  // Freeze initial index on mount so BottomSheet's useReactiveSharedValue does not
+  // write to animatedCurrentIndex.value during render; state transitions are driven
+  // imperatively in useEffect / event handlers via bottomSheetRef.
+  const initialIndexRef = useRef<number>(
+    bottomSheetState === 'EXPANDED' ? 1 : bottomSheetState === 'PEEK' ? 0 : -1
+  );
 
   return (
     <BottomSheet
       ref={bottomSheetRef}
-      index={initialIndex}
+      index={initialIndexRef.current}
       snapPoints={snapPoints}
+      enableDynamicSizing={false}
       onChange={handleSheetChanges}
       onAnimate={handleAnimate}
       enablePanDownToClose={true}

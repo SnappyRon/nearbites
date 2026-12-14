@@ -21,11 +21,7 @@ INSERT INTO public.restaurants (id, name, address, location, is_verified) VALUES
 ('d0000001-0000-0000-0000-000000000013', 'New Davao Famous Restaurant', '401 Ramon Magsaysay Ave (Chinatown), Davao City', ST_SetSRID(ST_MakePoint(125.6190, 7.0765), 4326), true),
 ('d0000001-0000-0000-0000-000000000014', 'Purge Coffee Roasters', 'Tulip Drive, Matina, Davao City', ST_SetSRID(ST_MakePoint(125.5892, 7.0543), 4326), true),
 ('d0000001-0000-0000-0000-000000000015', 'Huckleberry Southern Kitchen & Bar', 'Oboza Heritage Compound, 143 J. Rizal St cor Inigo St, Davao City', ST_SetSRID(ST_MakePoint(125.6067, 7.0678), 4326), true)
-ON CONFLICT (id) DO UPDATE SET
-  name = EXCLUDED.name,
-  address = EXCLUDED.address,
-  location = EXCLUDED.location,
-  is_verified = EXCLUDED.is_verified;
+ON CONFLICT (id) DO NOTHING;
 
 -- 2. INSERT DAVAO DISHES
 INSERT INTO public.meals (id, restaurant_id, title, description, current_price, category, hero_photo_url, moderation_status, last_confirmed_at) VALUES
@@ -101,12 +97,4 @@ INSERT INTO public.meals (id, restaurant_id, title, description, current_price, 
 -- 15. Huckleberry Southern Kitchen & Bar
 ('d0000002-0000-0000-0000-000000000042', 'd0000001-0000-0000-0000-000000000015', 'Southern Fried Chicken & Buttermilk Waffles', 'Buttermilk-brined crispy Southern fried chicken paired with golden waffles and house honey-bourbon syrup.', 365.00, 'Rice Meals', 'https://images.unsplash.com/photo-1544025162-d76694265947?w=600&q=80', 'approved', NOW() - INTERVAL '3 days'),
 ('d0000002-0000-0000-0000-000000000043', 'd0000001-0000-0000-0000-000000000015', 'French Market Beignets w/ Chocolate Dip', 'Golden crisp New Orleans style fried yeast pastries dusted with powdered sugar, served with warm chocolate dip.', 185.00, 'Snacks & Merienda', 'https://images.unsplash.com/photo-1551024601-bec78aea704b?w=600&q=80', 'approved', NOW() - INTERVAL '4 days')
-ON CONFLICT (id) DO UPDATE SET
-  restaurant_id = EXCLUDED.restaurant_id,
-  title = EXCLUDED.title,
-  description = EXCLUDED.description,
-  current_price = EXCLUDED.current_price,
-  category = EXCLUDED.category,
-  hero_photo_url = EXCLUDED.hero_photo_url,
-  moderation_status = EXCLUDED.moderation_status,
-  last_confirmed_at = EXCLUDED.last_confirmed_at;
+ON CONFLICT (id) DO NOTHING;

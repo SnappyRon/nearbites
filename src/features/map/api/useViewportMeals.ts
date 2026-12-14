@@ -1,4 +1,4 @@
-import { useQuery } from '@tanstack/react-query';
+import { useQuery, keepPreviousData } from '@tanstack/react-query';
 import { mapService } from '@/services/MapService';
 import { ViewportBounds, MealMarkerPayload } from '@/features/map/types';
 
@@ -16,6 +16,7 @@ export const useViewportMeals = (
       return mapService.getViewportMeals(bounds, maxBudget, category);
     },
     enabled: Boolean(bounds && bounds.minLat !== 0),
+    placeholderData: keepPreviousData,
     staleTime: 60 * 1000,
     gcTime: 5 * 60 * 1000,
     refetchOnWindowFocus: false,

@@ -3,7 +3,7 @@
 > **Document Status**: CANONICAL DESIGN SPECIFICATION (Baseline v1.0)  
 > **Target Platform**: React Native (iOS & Android)  
 > **Design Philosophy**: Food-First, Price-Forward, Warm & Accessible  
-> **Brand Mascot**: The Neighborhood Eagle Food Scout ([`assets/mascot.jpg`](file:///Users/ronalbert/Personal%20Projects/NearBites/docs/assets/mascot.jpg))  
+> **Brand Mascot**: The Neighborhood Eagle Food Scout ([`assets/mascot.jpg`](assets/mascot.jpg))  
 > **Primary Anchor**: Deep Teal (`#325B53`) • **Accent**: Warm Gold (`#D8964B`) • **Canvas**: Cream (`#F5EBD7`)
 
 ---
@@ -356,7 +356,7 @@ Freshness badges reinforce trust and community accuracy. Every badge pairs a sem
 
 ## 5. Mascot Integration & UI Illustration Guidelines
 
-The NearBites mascot is **the Neighborhood Eagle Food Scout** wearing aviator goggles and presenting a steaming bowl of affordable food ([`assets/mascot.jpg`](file:///Users/ronalbert/Personal%20Projects/NearBites/docs/assets/mascot.jpg)). 
+The NearBites mascot is **the Neighborhood Eagle Food Scout** wearing aviator goggles and presenting a steaming bowl of affordable food ([`assets/mascot.jpg`](assets/mascot.jpg)). 
 
 ```
 Approved Placements & Microcopy:
